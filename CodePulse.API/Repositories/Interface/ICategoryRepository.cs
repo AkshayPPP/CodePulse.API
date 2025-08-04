@@ -1,0 +1,15 @@
+﻿using CodePulse.API.Models.Domain;
+
+namespace CodePulse.API.Repositories.Interface
+{
+    public interface ICategoryRepository
+    {
+        Task<Category> CreteAsync(Category category);
+        Task<IEnumerable<Category>> GetAllAsync(string? query=null, string? sortBy = null, string? sortDirection = null, int? pageNumber = 1, int? pageSize = 2);
+        Task<Category?> GetByIdAsync(Guid id);
+        Task<Category?> UpdateAsync(Category category);
+        Task<Category?> DeleteAsync(Guid id);
+        Task<int> GetCount();
+    }
+}
+    
